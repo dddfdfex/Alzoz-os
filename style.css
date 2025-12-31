@@ -1,0 +1,184 @@
+
+/* نظام جرد مستشفى الرازي - التنسيق الرئيسي الاحترافي */
+/* تطوير Alzoz OS */
+
+:root {
+    --medical-blue: #0EA5E9;
+    --medical-dark-blue: #0369A1;
+    --medical-green: #10B981;
+    --medical-light: #F8FAFC;
+    --medical-danger: #EF4444;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-box: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* خلفية طبية متحركة */
+.bg-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(circle at center, #f8fafc 0%, #e2e8f0 100%);
+    overflow: hidden;
+}
+
+.shape {
+    position: absolute;
+    opacity: 0.2;
+    filter: blur(1px);
+    animation: float 20s infinite linear;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg) scale(1); }
+    50% { transform: translateY(-30px) rotate(180deg) scale(1.1); }
+    100% { transform: translateY(0) rotate(360deg) scale(1); }
+}
+
+/* تبديل الصفحات */
+.tab-content {
+    animation: fadeIn 0.4s ease-out;
+}
+
+.hidden-tab {
+    display: none !important;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* تخصيص الجداول */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+th {
+    background-color: #f8fafc;
+    color: #64748b;
+    font-weight: 800;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    padding: 1rem;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+td {
+    padding: 1rem;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+tr:hover td {
+    background-color: #f8fafc;
+}
+
+/* الأزرار الاحترافية */
+.btn-primary {
+    background-color: var(--medical-blue);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 1rem;
+    font-weight: 700;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.2);
+}
+
+.btn-primary:hover {
+    background-color: var(--medical-dark-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(14, 165, 233, 0.3);
+}
+
+/* المودال */
+.modal-backdrop {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+/* تخصيص السكرول بار */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--medical-blue);
+}
+
+/* تنسيقات الطباعة الرسمية */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    body {
+        background: white !important;
+    }
+    
+    .printable-content {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+    
+    .printable-content table {
+        border: 1px solid #e2e8f0;
+    }
+
+    .printable-content th {
+        background-color: #f1f5f9 !important;
+        color: black !important;
+        -webkit-print-color-adjust: exact;
+    }
+    
+    .printable-content h1 {
+        color: #0369A1 !important;
+    }
+}
+
+/* المدخلات */
+input:focus, select:focus, textarea:focus {
+    border-color: var(--medical-blue);
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+    outline: none;
+}
+
+/* البطاقات الإحصائية */
+.stat-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+}

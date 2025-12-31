@@ -1,0 +1,6 @@
+
+{
+  "name": "نظام جرد مستشفى الرازي الاحترافي",
+  "description": "نظام مخزني طبي مطور بـ Vanilla JS و IndexedDB للعمل محلياً وبدون إنترنت.",
+  "requestFramePermissions": []
+}
